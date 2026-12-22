@@ -16,7 +16,7 @@ def decode_content(part):
 
     try:
         return content.decode(charset)
-    except UnicodeDecodeError:
+    except (UnicodeDecodeError, LookupError):
         # Fallback to utf-8 if specified charset fails
         try:
             return content.decode('utf-8')
